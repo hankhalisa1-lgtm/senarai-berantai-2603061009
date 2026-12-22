@@ -28,3 +28,24 @@ class SenaraiBerantai:
             penunjuk = penunjuk.berikutnya
         rantai.append("None")
         return " -> ".join(rantai)
+
+    def sisip_akhir(self, nilai):
+        simpul_baru = Simpul(nilai)
+        if self.kepala is None:
+            self.kepala = simpul_baru
+        else:
+            penunjuk = self.kepala
+            while penunjuk.berikutnya is not None:
+                penunjuk = penunjuk.berikutnya
+            penunjuk.berikutnya = simpul_baru
+        self._jumlah += 1
+
+    def cari(self, target):
+        penunjuk = self.kepala
+        indeks = 0
+        while penunjuk is not None:
+            if penunjuk.nilai == target:
+                return indeks
+            penunjuk = penunjuk.berikutnya
+            indeks += 1
+        return -1
