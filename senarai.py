@@ -49,3 +49,33 @@ class SenaraiBerantai:
             penunjuk = penunjuk.berikutnya
             indeks += 1
         return -1
+
+    def hapus(self, target):
+        penunjuk = self.kepala
+        sebelumnya = None
+        while penunjuk is not None:
+            if penunjuk.nilai == target:
+                if sebelumnya is None:
+                    self.kepala = penunjuk.berikutnya
+                else:
+                    sebelumnya.berikutnya = penunjuk.berikutnya
+                self._jumlah -= 1
+                return True
+            sebelumnya = penunjuk
+            penunjuk = penunjuk.berikutnya
+        return False
+
+    def hapus(self, target):
+        penunjuk = self.kepala
+        sebelumnya = None
+        while penunjuk is not None:
+            if penunjuk.nilai == target:
+                if sebelumnya is None:
+                    self.kepala = penunjuk.berikutnya
+                else:
+                    sebelumnya.berikutnya = penunjuk.berikutnya
+                self._jumlah -= 1
+                return True
+            sebelumnya = penunjuk
+            penunjuk = penunjuk.berikutnya
+        return False
